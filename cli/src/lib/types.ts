@@ -14,6 +14,12 @@ export interface SectionGroup {
   articles: Article[];
 }
 
+export interface ArticleContent {
+  title: string;
+  byline: string;
+  content: string;
+}
+
 export interface Config {
   nyt_api_key?: string;
   default_sections?: string[];

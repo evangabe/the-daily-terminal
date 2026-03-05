@@ -7,9 +7,11 @@ interface Props {
   name: string;
   articles: ArticleType[];
   maxArticles?: number;
+  selectedIndex?: number;
+  startIndex?: number;
 }
 
-export function Section({ name, articles, maxArticles = 4 }: Props) {
+export function Section({ name, articles, maxArticles = 4, selectedIndex = -1, startIndex = 0 }: Props) {
   const displayed = articles.slice(0, maxArticles);
 
   return (
@@ -20,7 +22,11 @@ export function Section({ name, articles, maxArticles = 4 }: Props) {
         </Text>
       </Box>
       {displayed.map((article, i) => (
-        <Article key={i} article={article} />
+        <Article
+          key={i}
+          article={article}
+          isSelected={startIndex + i === selectedIndex}
+        />
       ))}
     </Box>
   );

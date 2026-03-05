@@ -17,3 +17,9 @@ type Article struct {
 	PublishedDate string `json:"published_date"`
 	Kicker        string `json:"kicker"`
 }
+
+type ArticleContent struct {
+	Title   string `json:"title"`
+	Byline  string `json:"byline"`
+	Content string `json:"content"`
+}
