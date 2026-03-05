@@ -28,6 +28,21 @@ func exitWithError(msg string) {
 }
 
 func main() {
+	// Handle fetch-article subcommand
+	if len(os.Args) > 2 && os.Args[1] == "fetch-article" {
+		articleURL := os.Args[2]
+		result, err := nyt.FetchArticleContent(articleURL)
+		if err != nil {
+			exitWithError(err.Error())
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		if err := enc.Encode(result); err != nil {
+			exitWithError("Failed to encode output: " + err.Error())
+		}
+		return
+	}
+
 	section := "home"
 	if len(os.Args) > 1 {
 		section = os.Args[1]
