@@ -3,3 +3,13 @@ dist/
 cli/bin/newspaper-server
 *.js.map
 .context/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
