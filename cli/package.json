@@ -1,14 +1,37 @@
 {
-  "name": "newspaper-cli",
+  "name": "@evangabe/newspaper-cli",
   "version": "0.1.0",
   "type": "module",
   "description": "A newspaper-style CLI for reading news in the terminal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/evangabe/the-daily-terminal.git",
+    "directory": "cli"
+  },
+  "keywords": [
+    "newspaper",
+    "cli",
+    "terminal",
+    "news",
+    "nyt",
+    "ink",
+    "react"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "dist/"
+  ],
   "bin": {
     "newspaper": "./bin/newspaper.js"
   },
   "scripts": {
     "build": "tsc",
-    "dev": "tsx src/index.tsx"
+    "dev": "tsx src/index.tsx",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "ink": "^4.4.1",
